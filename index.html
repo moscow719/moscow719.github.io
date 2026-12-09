@@ -1,509 +1,1265 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fathi Gomaa — Junior IT &amp; Network Specialist | Software Developer</title>
-<meta name="description" content="Portfolio of Fathi Gomaa — 3rd-year IT & Networking student at Borg El Arab Technological University, experienced in Linux, networking, and full-stack web development.">
-<meta property="og:title" content="Fathi Gomaa — IT, Networking & Full-Stack Developer">
-<meta property="og:description" content="Explore projects including ZENITH, Moscow Store, HeadCare, and real-time Linux network monitoring systems.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    color-scheme: dark;
-    --bg:#0A0A14;
-    --bg-card:#12121F;
-    --bg-card-2:#171728;
-    --border:#26263B;
-    --ink:#F3F1FA;
-    --ink-dim:#9491B4;
-    --purple:#8B5CF6;
-    --purple-light:#A78BFA;
-    --indigo:#4F46E5;
-    --cyan:#38BDF8;
-    --green:#34D399;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  *{box-sizing:border-box;}
-  html,body{height:100%;}
-  html{scroll-behavior:smooth; scroll-padding-top:76px;}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:'Sora', sans-serif; line-height:1.7; overflow-x:hidden;
-  }
-  a{ color:inherit; text-decoration:none; }
-  .wrap{ max-width:1080px; margin:0 auto; padding:0 22px; }
-  .mono{ font-family:'JetBrains Mono', monospace; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fathi Gomaa — Junior IT &amp; Network Specialist | Software Developer</title>
+  <meta name="description"
+    content="Portfolio of Fathi Gomaa — 3rd-year IT & Networking student at Borg El Arab Technological University, experienced in Linux, networking, and full-stack web development.">
+  <meta property="og:title" content="Fathi Gomaa — IT, Networking & Full-Stack Developer">
+  <meta property="og:description"
+    content="Explore projects including ZENITH, Moscow Store, HeadCare, and real-time Linux network monitoring systems.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A0A14;
+      --bg-card: #12121F;
+      --bg-card-2: #171728;
+      --border: #26263B;
+      --ink: #F3F1FA;
+      --ink-dim: #9491B4;
+      --purple: #8B5CF6;
+      --purple-light: #A78BFA;
+      --indigo: #4F46E5;
+      --cyan: #38BDF8;
+      --green: #34D399;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
-  /* NAV */
-  header.nav{
-    position:sticky; top:0; z-index:100;
-    background:rgba(10,10,20,0.82); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-    padding-top:env(safe-area-inset-top,0px);
-  }
-  .nav-inner{ max-width:1080px; margin:0 auto; padding:15px 22px; display:flex; align-items:center; justify-content:space-between; }
-  .brand{ display:flex; align-items:center; gap:9px; font-weight:700; font-size:1.05rem; }
-  .brand .tag{
-    width:30px; height:30px; border-radius:8px;
-    background:linear-gradient(135deg,var(--purple),var(--indigo));
-    display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; font-family:'JetBrains Mono',monospace;
-  }
-  .nav-links{ display:none; gap:26px; font-size:.92rem; color:var(--ink-dim); }
-  .nav-links a:hover{ color:var(--ink); }
-  @media (min-width:820px){ .nav-links{ display:flex; } .burger{ display:none; } }
-  .nav-cta{
-    display:none; background:linear-gradient(135deg,var(--purple),var(--indigo)); color:#fff;
-    padding:9px 18px; border-radius:8px; font-size:.88rem; font-weight:600; align-items:center; gap:6px;
-  }
-  @media (min-width:820px){ .nav-cta{ display:inline-flex; } }
-  .burger{
-    width:38px; height:38px; border-radius:8px; border:1px solid var(--border); background:var(--bg-card);
-    display:flex; align-items:center; justify-content:center; cursor:pointer;
-  }
-  .burger svg{ width:17px; height:17px; stroke:var(--ink); }
+    * {
+      box-sizing: border-box;
+    }
 
-  .menu-overlay{
-    position:fixed; inset:0; z-index:200; background:#0A0A14;
-    display:flex; flex-direction:column; transform:translateY(-100%); transition:transform .35s ease;
-  }
-  .menu-overlay.open{ transform:translateY(0); }
-  .menu-top{ display:flex; align-items:center; justify-content:space-between; padding:16px 22px; padding-top:calc(env(safe-area-inset-top,0px) + 16px); border-bottom:1px solid var(--border); }
-  .menu-close{ width:38px; height:38px; border-radius:8px; border:1px solid var(--border); background:var(--bg-card); display:flex; align-items:center; justify-content:center; cursor:pointer; }
-  .menu-close svg{ width:17px; height:17px; stroke:var(--ink); }
-  .menu-links{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; }
-  .menu-links a{ font-size:1.6rem; font-weight:600; color:var(--ink-dim); }
-  .menu-links a:hover{ color:var(--purple-light); }
+    html,
+    body {
+      height: 100%;
+    }
 
-  /* HERO */
-  .hero{ position:relative; padding:64px 0 30px; overflow:hidden; }
-  .hero-grid{ display:grid; grid-template-columns:1fr; gap:40px; align-items:center; }
-  @media (min-width:860px){ .hero-grid{ grid-template-columns:1.1fr 0.9fr; } }
-  .badge{
-    display:inline-flex; align-items:center; gap:8px; background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.35);
-    color:var(--purple-light); font-size:.8rem; font-weight:600; padding:6px 14px; border-radius:20px; margin-bottom:18px;
-  }
-  .badge .dot{ width:6px; height:6px; border-radius:50%; background:var(--green); }
-  .hero h1{ font-size:clamp(2rem,6vw,3rem); font-weight:800; margin:0 0 6px; line-height:1.2; }
-  .hero h1 span{ background:linear-gradient(135deg,var(--purple-light),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .hero-line2{ font-size:clamp(1.05rem,3vw,1.35rem); line-height:1.5; font-weight:700; color:var(--ink-dim); margin:0 0 16px; }
-  .hero-sub{ color:var(--ink-dim); font-size:1rem; max-width:52ch; margin:0 0 26px; }
-  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:34px; }
-  .btn{ display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:9px; font-weight:600; font-size:.9rem; cursor:pointer; border:1px solid transparent; transition:all .2s ease; }
-  .btn-primary{ background:linear-gradient(135deg,var(--purple),var(--indigo)); color:#fff; }
-  .btn-primary:hover{ filter:brightness(1.1); }
-  .btn-outline{ background:transparent; border-color:var(--border); color:var(--ink); }
-  .btn-outline:hover{ border-color:var(--purple); color:var(--purple-light); }
-  .tech-label{ font-size:.75rem; letter-spacing:.08em; color:var(--ink-dim); margin-bottom:12px; }
-  .tech-row{ display:flex; gap:10px; flex-wrap:wrap; }
-  .tech-chip{
-    width:38px; height:38px; border-radius:9px; display:flex; align-items:center; justify-content:center;
-    font-size:.68rem; font-weight:700; font-family:'JetBrains Mono',monospace; color:#0A0A14;
-  }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
 
-  .hero-visual{ position:relative; display:flex; justify-content:center; }
-  .blob{
-    position:absolute; width:340px; height:340px; border-radius:50%;
-    background:radial-gradient(circle, rgba(139,92,246,0.45) 0%, rgba(79,70,229,0.15) 55%, transparent 75%);
-    filter:blur(4px);
-  }
-  .hero-photo{
-    position:relative; width:260px; height:320px; border-radius:20px; overflow:hidden;
-    border:1px solid var(--border); box-shadow:0 20px 60px rgba(0,0,0,0.5); background:var(--bg-card);
-  }
-  .hero-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .code-float{
-    position:absolute; bottom:-18px; left:-10px; width:235px;
-    background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:12px 14px;
-    box-shadow:0 14px 40px rgba(0,0,0,0.5); font-size:.68rem; line-height:1.6;
-  }
-  @media (max-width:859px){ .code-float{ display:none; } }
-  .code-float .dots{ display:flex; gap:5px; margin-bottom:8px; }
-  .code-float .d{ width:7px; height:7px; border-radius:50%; }
-  .code-kw{ color:#F472B6; } .code-str{ color:#34D399; } .code-var{ color:#60A5FA; } .code-punc{ color:var(--ink-dim); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Sora', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-  /* SECTIONS */
-  section{ padding:56px 0; border-top:1px solid var(--border); }
-  .eyebrow{ font-size:.78rem; letter-spacing:.1em; color:var(--purple-light); font-weight:700; margin:0 0 8px; text-transform:uppercase; }
-  .sec-title{ font-size:1.7rem; font-weight:800; margin:0 0 28px; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  /* ABOUT */
-  .about-grid{ display:grid; gap:34px; grid-template-columns:1fr; }
-  @media (min-width:820px){ .about-grid{ grid-template-columns:1fr 1fr; } }
-  .about-text p{ color:var(--ink-dim); font-size:.98rem; max-width:58ch; }
-  .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .stat-card{ background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:18px; }
-  .stat-num{ font-size:1.7rem; font-weight:800; margin:0; background:linear-gradient(135deg,var(--purple-light),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .stat-label{ color:var(--ink-dim); font-size:.82rem; margin:4px 0 0; }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
 
-  /* SKILLS GROUPS */
-  .skills-groups{ display:grid; grid-template-columns:1fr; gap:20px; }
-  @media (min-width:760px){ .skills-groups{ grid-template-columns:1fr 1fr; } }
-  .skill-group-card{
-    background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:22px;
-  }
-  .skill-group-title{ margin:0 0 14px; font-size:1.05rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:8px; }
-  .skill-group-title span{ width:8px; height:8px; border-radius:50%; background:var(--cyan); display:inline-block; }
-  .skill-chips{ display:flex; flex-wrap:wrap; gap:8px; }
-  .skill-chip{
-    background:var(--bg-card-2); border:1px solid var(--border); color:var(--ink);
-    font-size:.82rem; padding:6px 12px; border-radius:9px; font-weight:500;
-  }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-  /* CERTS */
-  .cert-pills{ display:flex; flex-wrap:wrap; gap:10px; }
-  .cert-pill{ background:var(--bg-card); border:1px solid var(--border); color:var(--ink-dim); font-size:.83rem; padding:8px 14px; border-radius:20px; display:flex; align-items:center; gap:7px; }
-  .cert-pill svg{ width:13px; height:13px; stroke:var(--green); flex:0 0 auto; }
+    /* NAV */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 20, 0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
 
-  /* PROJECTS carousel */
-  .proj-scroll{ display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; margin:0 -22px; padding-left:22px; padding-right:22px; }
-  .proj-scroll::-webkit-scrollbar{ height:6px; }
-  .proj-scroll::-webkit-scrollbar-thumb{ background:var(--border); border-radius:3px; }
-  .proj-card{
-    scroll-snap-align:start; flex:0 0 auto; width:290px; background:var(--bg-card); border:1px solid var(--border);
-    border-radius:16px; padding:22px; display:flex; flex-direction:column;
-  }
-  .proj-num{ font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--purple-light); margin-bottom:14px; }
-  .proj-title{ font-size:1.08rem; font-weight:700; margin:0 0 8px; }
-  .proj-desc{ color:var(--ink-dim); font-size:.88rem; margin:0 0 16px; flex:1; }
-  .proj-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
-  .proj-tag{ background:var(--bg-card-2); border:1px solid var(--border); font-size:.72rem; padding:4px 9px; border-radius:12px; color:var(--ink-dim); }
-  .proj-link{ display:inline-flex; align-items:center; gap:6px; color:var(--purple-light); font-size:.88rem; font-weight:600; }
-  .proj-link svg{ width:13px; height:13px; stroke:var(--purple-light); }
-  .proj-links{ display:flex; gap:18px; flex-wrap:wrap; }
-  .proj-status{ color:var(--ink-dim); font-size:.86rem; font-style:italic; }
-  .dots-row{ display:flex; justify-content:center; gap:8px; margin-top:18px; }
-  .dots-row button{ width:8px; height:8px; border-radius:50%; border:none; background:var(--border); cursor:pointer; padding:0; }
-  .dots-row button.active{ background:var(--purple); width:22px; border-radius:5px; transition:width .2s; }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-  /* NOTE */
-  .note-card{
-    background:linear-gradient(135deg, rgba(139,92,246,0.1), rgba(56,189,248,0.06));
-    border:1px solid var(--border); border-radius:16px; padding:26px 28px; position:relative;
-  }
-  .note-card svg.quote{ width:26px; height:26px; stroke:var(--purple-light); margin-bottom:10px; }
-  .note-card p{ font-size:1.02rem; color:var(--ink); margin:0; max-width:64ch; }
-  .note-sign{ margin-top:14px; color:var(--ink-dim); font-size:.85rem; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
 
-  /* CONTACT / FOOTER */
-  .contact-cta{ display:grid; gap:26px; grid-template-columns:1fr; align-items:center; }
-  @media (min-width:820px){ .contact-cta{ grid-template-columns:1.2fr 1fr; } }
-  .contact-cta h2{ font-size:1.6rem; font-weight:800; margin:0 0 8px; }
-  .contact-cta p{ color:var(--ink-dim); margin:0; max-width:48ch; }
-  .contact-lines{ display:flex; flex-direction:column; gap:10px; }
-  .contact-line{ display:flex; align-items:center; gap:10px; font-size:.94rem; }
-  .contact-line svg{ width:17px; height:17px; stroke:var(--purple-light); flex:0 0 auto; }
-  .contact-line a:hover{ color:var(--purple-light); }
-  .social-row{ display:flex; gap:10px; margin-top:14px; }
-  .social-btn{ width:38px; height:38px; border-radius:50%; background:var(--bg-card); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; }
-  .social-btn svg{ width:16px; height:16px; stroke:var(--ink-dim); }
-  .social-btn:hover{ border-color:var(--purple); }
-  .social-btn:hover svg{ stroke:var(--purple-light); }
+    .brand .tag {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--indigo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-  footer{ border-top:1px solid var(--border); text-align:center; padding:24px 0; color:var(--ink-dim); font-size:.8rem; }
-</style>
+    .nav-links {
+      display: none;
+      gap: 26px;
+      font-size: .92rem;
+      color: var(--ink-dim);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (min-width:820px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .burger {
+        display: none;
+      }
+    }
+
+    .nav-cta {
+      display: none;
+      background: linear-gradient(135deg, var(--purple), var(--indigo));
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 600;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width:820px) {
+      .nav-cta {
+        display: inline-flex;
+      }
+    }
+
+    .burger {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .burger svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--ink);
+    }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #0A0A14;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(-100%);
+      transition: transform .35s ease;
+    }
+
+    .menu-overlay.open {
+      transform: translateY(0);
+    }
+
+    .menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-close svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--ink);
+    }
+
+    .menu-links {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .menu-links a {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ink-dim);
+    }
+
+    .menu-links a:hover {
+      color: var(--purple-light);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 64px 0 30px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width:860px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: var(--purple-light);
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-line2 {
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--ink-dim);
+      margin: 0 0 16px;
+    }
+
+    .hero-sub {
+      color: var(--ink-dim);
+      font-size: 1rem;
+      max-width: 52ch;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all .2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--indigo));
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple);
+      color: var(--purple-light);
+    }
+
+    .tech-label {
+      font-size: .75rem;
+      letter-spacing: .08em;
+      color: var(--ink-dim);
+      margin-bottom: 12px;
+    }
+
+    .tech-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tech-chip {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .68rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: #0A0A14;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .blob {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(79, 70, 229, 0.15) 55%, transparent 75%);
+      filter: blur(4px);
+    }
+
+    .hero-photo {
+      position: relative;
+      width: 260px;
+      height: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      background: var(--bg-card);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .code-float {
+      position: absolute;
+      bottom: -18px;
+      left: -10px;
+      width: 235px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      font-size: .68rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width:859px) {
+      .code-float {
+        display: none;
+      }
+    }
+
+    .code-float .dots {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .code-float .d {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .code-kw {
+      color: #F472B6;
+    }
+
+    .code-str {
+      color: #34D399;
+    }
+
+    .code-var {
+      color: #60A5FA;
+    }
+
+    .code-punc {
+      color: var(--ink-dim);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: .78rem;
+      letter-spacing: .1em;
+      color: var(--purple-light);
+      font-weight: 700;
+      margin: 0 0 8px;
+      text-transform: uppercase;
+    }
+
+    .sec-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin: 0 0 28px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      gap: 34px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width:820px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .about-text p {
+      color: var(--ink-dim);
+      font-size: .98rem;
+      max-width: 58ch;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .stat-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin: 0;
+      background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      color: var(--ink-dim);
+      font-size: .82rem;
+      margin: 4px 0 0;
+    }
+
+    /* SKILLS GROUPS */
+    .skills-groups {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width:760px) {
+      .skills-groups {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .skill-group-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .skill-group-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-group-title span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      display: inline-block;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: .82rem;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-weight: 500;
+    }
+
+    /* CERTS */
+    .cert-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cert-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-dim);
+      font-size: .83rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .cert-pill svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--green);
+      flex: 0 0 auto;
+    }
+
+    /* PROJECTS carousel */
+    .proj-scroll {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      margin: 0 -22px;
+      padding-left: 22px;
+      padding-right: 22px;
+    }
+
+    .proj-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .proj-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .proj-card {
+      scroll-snap-align: start;
+      flex: 0 0 auto;
+      width: 290px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proj-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--purple-light);
+      margin-bottom: 14px;
+    }
+
+    .proj-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .proj-desc {
+      color: var(--ink-dim);
+      font-size: .88rem;
+      margin: 0 0 16px;
+      flex: 1;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .proj-tag {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      font-size: .72rem;
+      padding: 4px 9px;
+      border-radius: 12px;
+      color: var(--ink-dim);
+    }
+
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--purple-light);
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .proj-link svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--purple-light);
+    }
+
+    .proj-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .proj-status {
+      color: var(--ink-dim);
+      font-size: .86rem;
+      font-style: italic;
+    }
+
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .dots-row button {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dots-row button.active {
+      background: var(--purple);
+      width: 22px;
+      border-radius: 5px;
+      transition: width .2s;
+    }
+
+    /* NOTE */
+    .note-card {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(56, 189, 248, 0.06));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      position: relative;
+    }
+
+    .note-card svg.quote {
+      width: 26px;
+      height: 26px;
+      stroke: var(--purple-light);
+      margin-bottom: 10px;
+    }
+
+    .note-card p {
+      font-size: 1.02rem;
+      color: var(--ink);
+      margin: 0;
+      max-width: 64ch;
+    }
+
+    .note-sign {
+      margin-top: 14px;
+      color: var(--ink-dim);
+      font-size: .85rem;
+    }
+
+    /* CONTACT / FOOTER */
+    .contact-cta {
+      display: grid;
+      gap: 26px;
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+
+    @media (min-width:820px) {
+      .contact-cta {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .contact-cta h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .contact-cta p {
+      color: var(--ink-dim);
+      margin: 0;
+      max-width: 48ch;
+    }
+
+    .contact-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .94rem;
+    }
+
+    .contact-line svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--purple-light);
+      flex: 0 0 auto;
+    }
+
+    .contact-line a:hover {
+      color: var(--purple-light);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--ink-dim);
+    }
+
+    .social-btn:hover {
+      border-color: var(--purple);
+    }
+
+    .social-btn:hover svg {
+      stroke: var(--purple-light);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px 0;
+      color: var(--ink-dim);
+      font-size: .8rem;
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="nav">
-  <div class="nav-inner">
-    <div class="brand"><span class="tag mono">&lt;/&gt;</span>FathiDev</div>
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="tag mono">&lt;/&gt;</span>FathiDev</div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="nav-cta">Contact Me →</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-top">
+      <div class="brand"><span class="tag mono">&lt;/&gt;</span>FathiDev</div>
+      <button class="menu-close" id="menuCloseBtn" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <nav class="menu-links">
+      <a href="#home" class="menu-item">Home</a>
+      <a href="#about" class="menu-item">About</a>
+      <a href="#skills" class="menu-item">Skills</a>
+      <a href="#projects" class="menu-item">Projects</a>
+      <a href="#certifications" class="menu-item">Certifications</a>
+      <a href="#contact" class="menu-item">Contact</a>
     </nav>
-    <a href="#contact" class="nav-cta">Contact Me →</a>
-    <button class="burger" id="burgerBtn" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
   </div>
-</header>
 
-<div class="menu-overlay" id="menuOverlay">
-  <div class="menu-top">
-    <div class="brand"><span class="tag mono">&lt;/&gt;</span>FathiDev</div>
-    <button class="menu-close" id="menuCloseBtn" aria-label="Close menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
-  <nav class="menu-links">
-    <a href="#home" class="menu-item">Home</a>
-    <a href="#about" class="menu-item">About</a>
-    <a href="#skills" class="menu-item">Skills</a>
-    <a href="#projects" class="menu-item">Projects</a>
-    <a href="#certifications" class="menu-item">Certifications</a>
-    <a href="#contact" class="menu-item">Contact</a>
-  </nav>
-</div>
+  <div class="wrap">
 
-<div class="wrap">
-
-  <section id="home" class="hero" style="border-top:none;">
-    <div class="hero-grid">
-      <div>
-        <span class="badge"><span class="dot"></span>IT · NETWORKS · WEB</span>
-        <h1>Hi, I'm <span>Fathi</span></h1>
-        <p class="hero-line2">Junior IT &amp; Network Specialist | Software Developer</p>
-        <p class="hero-sub">IT &amp; Networking student with hands-on experience in Linux, systems administration, and full-stack web development — building fast, clean, working products.</p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View My Work →</a>
-          <a href="#contact" class="btn btn-outline">Contact Me</a>
-          <a href="Fathi_Gomaa_CV.pdf" download class="btn btn-outline">Download CV</a>
-        </div>
-        <p class="tech-label">TECHNOLOGIES I WORK WITH</p>
-        <div class="tech-row">
-          <span class="tech-chip" style="background:#E44D26;">H5</span>
-          <span class="tech-chip" style="background:#2965F1;">C3</span>
-          <span class="tech-chip" style="background:#F0DB4F;">JS</span>
-          <span class="tech-chip" style="background:#61DAFB;">R</span>
-          <span class="tech-chip" style="background:#68A063; color:#fff;">N</span>
-          <span class="tech-chip" style="background:#F05033; color:#fff;">Git</span>
-          <span class="tech-chip" style="background:#F89820; color:#fff;">Java</span>
-          <span class="tech-chip" style="background:#777BB4; color:#fff;">PHP</span>
-          <span class="tech-chip" style="background:#00758F; color:#fff;">SQL</span>
-          <span class="tech-chip" style="background:#FCC624;">Lx</span>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="blob"></div>
-        <div class="hero-photo">
-          <!-- Replace profile.webp with your compressed image file in the project folder -->
-<img id="heroImg" src="Faro7aa.webp" alt="Fathi Gomaa" onerror="this.style.display='none'">        <div class="code-float mono">
-          <div class="dots"><span class="d" style="background:#FF5F56;"></span><span class="d" style="background:#FFBD2E;"></span><span class="d" style="background:#27C93F;"></span></div>
-          <div><span class="code-kw">const</span> <span class="code-var">dev</span> <span class="code-punc">=</span> <span class="code-punc">{</span></div>
-          <div>&nbsp;&nbsp;name: <span class="code-str">'Fathi'</span>,</div>
-          <div>&nbsp;&nbsp;focus: [<span class="code-str">'Networks'</span>, <span class="code-str">'Web'</span>],</div>
-          <div>&nbsp;&nbsp;status: <span class="code-str">'Building'</span></div>
-          <div class="code-punc">};</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <p class="eyebrow">About Me</p>
-    <h2 class="sec-title">Turning ideas into working software</h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm a 3rd-year Information Technology student (Networks specialization) at Borg El Arab Technological University, with practical foundations in Linux, systems administration, and full-stack development. I've built network monitoring dashboards on embedded Linux boards and routers, alongside modern web applications and database-driven systems — focusing on clean engineering, reliability, and usability.</p>
-      </div>
-      <div class="stat-grid">
-        <div class="stat-card"><p class="stat-num">6+</p><p class="stat-label">Projects Built</p></div>
-        <div class="stat-card"><p class="stat-num">13</p><p class="stat-label">Cisco Certificates</p></div>
-        <div class="stat-card"><p class="stat-num">3</p><p class="stat-label">Core Languages: Java, PHP, C++</p></div>
-        <div class="stat-card"><p class="stat-num">100%</p><p class="stat-label">Hands-On &amp; Self-Driven</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <p class="eyebrow">My Skills</p>
-    <h2 class="sec-title">Technical Stack &amp; Domains</h2>
-    <div class="skills-groups">
-      <div class="skill-group-card">
-        <h3 class="skill-group-title"><span></span>Networking &amp; Systems</h3>
-        <div class="skill-chips">
-          <span class="skill-chip">Linux Administration</span>
-          <span class="skill-chip">Cisco Networking &amp; Packet Tracer</span>
-          <span class="skill-chip">IP Subnetting &amp; Routing</span>
-          <span class="skill-chip">Embedded Linux</span>
-          <span class="skill-chip">Windows OS</span>
-        </div>
-      </div>
-      <div class="skill-group-card">
-        <h3 class="skill-group-title"><span></span>Frontend &amp; UI</h3>
-        <div class="skill-chips">
-          <span class="skill-chip">HTML5</span>
-          <span class="skill-chip">CSS3</span>
-          <span class="skill-chip">JavaScript (ES6+)</span>
-          <span class="skill-chip">React.js</span>
-          <span class="skill-chip">Three.js</span>
-        </div>
-      </div>
-      <div class="skill-group-card">
-        <h3 class="skill-group-title"><span></span>Backend &amp; Databases</h3>
-        <div class="skill-chips">
-          <span class="skill-chip">Node.js &amp; Express</span>
-          <span class="skill-chip">PHP</span>
-          <span class="skill-chip">Java (OOP &amp; Swing)</span>
-          <span class="skill-chip">C++</span>
-          <span class="skill-chip">MySQL &amp; MongoDB</span>
-          <span class="skill-chip">Supabase &amp; PostgreSQL</span>
-        </div>
-      </div>
-      <div class="skill-group-card">
-        <h3 class="skill-group-title"><span></span>Tools &amp; Deployment</h3>
-        <div class="skill-chips">
-          <span class="skill-chip">Git &amp; GitHub</span>
-          <span class="skill-chip">Vercel</span>
-          <span class="skill-chip">Cloudflare</span>
-          <span class="skill-chip">VS Code &amp; Android Studio</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <p class="eyebrow">Featured Projects</p>
-    <h2 class="sec-title">Some of My Recent Work</h2>
-  </section>
-</div>
-
-<div class="proj-scroll" id="projScroll">
-  <div class="proj-card">
-    <p class="proj-num">01</p>
-    <h3 class="proj-title">ZENITH | Official Store</h3>
-    <p class="proj-desc">A modern e-commerce clothing storefront featuring an interactive 3D garment experience, admin dashboard, and bilingual LTR/RTL support.</p>
-    <div class="proj-tags"><span class="proj-tag">MERN Stack</span><span class="proj-tag">Three.js</span><span class="proj-tag">MongoDB</span></div>
-    <div class="proj-links">
-      <a class="proj-link" href="https://zenith-moscow3.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-      <a class="proj-link" href="https://github.com/moscow719/ZENITH" target="_blank" rel="noopener">Code <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-    </div>
-  </div>
-  <div class="proj-card">
-    <p class="proj-num">02</p>
-    <h3 class="proj-title">Moscow Store</h3>
-    <p class="proj-desc">An online clothing store with a smooth, easy-to-use interface, from browsing products to checkout.</p>
-    <div class="proj-tags"><span class="proj-tag">React</span><span class="proj-tag">JavaScript</span></div>
-    <div class="proj-links">
-      <a class="proj-link" href="https://moscow-store-jh4c.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-      <a class="proj-link" href="https://github.com/moscow719/moscow-store" target="_blank" rel="noopener">Code <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-    </div>
-  </div>
-  <div class="proj-card">
-    <p class="proj-num">03</p>
-    <h3 class="proj-title">HeadCare</h3>
-    <p class="proj-desc">A smart interface for tracking headache episodes, built for headache awareness and triage, helping users understand their patterns over time.</p>
-    <div class="proj-tags"><span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Supabase</span></div>
-    <div class="proj-links">
-      <a class="proj-link" href="https://wodouh-headache-app-v2.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-      <a class="proj-link" href="https://github.com/moscow719/wodouh-headache-app-v2" target="_blank" rel="noopener">Code <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-    </div>
-  </div>
-  <div class="proj-card">
-    <p class="proj-num">04</p>
-    <h3 class="proj-title">Network Monitoring &amp; Dashboard System</h3>
-    <p class="proj-desc">Linux deployed on embedded boards and routers, with backend scripts scanning wireless networks and metrics in real time, feeding a live dashboard.</p>
-    <div class="proj-tags"><span class="proj-tag">Linux</span><span class="proj-tag">Embedded</span><span class="proj-tag">Networking</span></div>
-    <span class="proj-status">Systems &amp; Networking project</span>
-  </div>
-  <div class="proj-card">
-    <p class="proj-num">05</p>
-    <h3 class="proj-title">Clinic Management Systems</h3>
-    <p class="proj-desc">Database-driven clinic and appointment management platforms built with role-based access, structured records, and persistent storage.</p>
-    <div class="proj-tags"><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">Java</span></div>
-    <span class="proj-status">Academic &amp; team projects</span>
-  </div>
-  <div class="proj-card">
-    <p class="proj-num">06</p>
-    <h3 class="proj-title">Student Management System</h3>
-    <p class="proj-desc">A structured Java application built with clean object-oriented design and input validation for managing student records and academic calculations.</p>
-    <div class="proj-tags"><span class="proj-tag">Java</span><span class="proj-tag">OOP</span></div>
-    <span class="proj-status">Academic project</span>
-  </div>
-</div>
-<div class="wrap">
-  <div class="dots-row" id="dotsRow"></div>
-</div>
-
-<div class="wrap">
-  <section id="certifications">
-    <p class="eyebrow">Certifications</p>
-    <h2 class="sec-title">Cisco Networking Academy</h2>
-    <div class="cert-pills">
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Network Basics</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Network Access Basics</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Internet Protocol Basics</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Exploring IoT with Packet Tracer</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Linux Operating System</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Windows Operating System</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Computer Hardware Basics</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Operating Systems Basics</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mobile OS &amp; Security</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basics of JavaScript</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>HTML Essentials</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CSS Essentials</span>
-      <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Introduction to Modern AI</span>
-    </div>
-  </section>
-
-  <section>
-    <div class="note-card">
-      <svg class="quote" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v6H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path d="M15 7h4v6h-4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/></svg>
-      <p>I'm still early in my journey, but every project I ship teaches me something new — and that's exactly why I enjoy this work.</p>
-      <p class="note-sign">— Fathi, on why he builds</p>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact-cta">
-      <div>
-        <p class="eyebrow">Let's Work Together</p>
-        <h2>Have a project in mind?</h2>
-        <p>I'm always open to discussing new opportunities and internships. Let's build something together.</p>
-      </div>
-      <div>
-        <div class="contact-lines">
-          <div class="contact-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
-            <a href="mailto:fathigomma01@gmail.com" dir="ltr">fathigomma01@gmail.com</a>
+    <section id="home" class="hero" style="border-top:none;">
+      <div class="hero-grid">
+        <div>
+          <span class="badge"><span class="dot"></span>IT · NETWORKS · WEB</span>
+          <h1>Hi, I'm <span>Fathi</span></h1>
+          <p class="hero-line2">Junior IT &amp; Network Specialist | Software Developer</p>
+          <p class="hero-sub">IT &amp; Networking student with hands-on experience in Linux, systems administration, and
+            full-stack web development — building fast, clean, working products.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View My Work →</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+            <a href="Fathi_Gomaa_CV.pdf" download class="btn btn-outline">Download CV</a>
           </div>
-          <div class="contact-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <a href="tel:+201067893951" dir="ltr">+20 106 789 3951</a>
+          <p class="tech-label">TECHNOLOGIES I WORK WITH</p>
+          <div class="tech-row">
+            <span class="tech-chip" style="background:#E44D26;">H5</span>
+            <span class="tech-chip" style="background:#2965F1;">C3</span>
+            <span class="tech-chip" style="background:#F0DB4F;">JS</span>
+            <span class="tech-chip" style="background:#61DAFB;">R</span>
+            <span class="tech-chip" style="background:#68A063; color:#fff;">N</span>
+            <span class="tech-chip" style="background:#F05033; color:#fff;">Git</span>
+            <span class="tech-chip" style="background:#F89820; color:#fff;">Java</span>
+            <span class="tech-chip" style="background:#777BB4; color:#fff;">PHP</span>
+            <span class="tech-chip" style="background:#00758F; color:#fff;">SQL</span>
+            <span class="tech-chip" style="background:#FCC624;">Lx</span>
           </div>
         </div>
-        <div class="social-row">
-          <a class="social-btn" href="https://github.com/moscow719" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          </a>
-          <a class="social-btn" href="https://www.linkedin.com/in/fathi-gomaa-74346b399" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v1.5A5.98 5.98 0 0 1 16 8Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a class="social-btn" href="https://wa.me/201067893951" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          </a>
+        <div class="hero-visual">
+          <div class="blob"></div>
+          <div class="hero-photo">
+            <!-- Replace profile.webp with your compressed image file in the project folder -->
+            <img id="heroImg" src="FathiGomaa.webp" alt="Fathi Gomaa" onerror="this.style.display='none'">
+            <div class="code-float mono">
+              <div class="dots"><span class="d" style="background:#FF5F56;"></span><span class="d"
+                  style="background:#FFBD2E;"></span><span class="d" style="background:#27C93F;"></span></div>
+              <div><span class="code-kw">const</span> <span class="code-var">dev</span> <span class="code-punc">=</span>
+                <span class="code-punc">{</span></div>
+              <div>&nbsp;&nbsp;name: <span class="code-str">'Fathi'</span>,</div>
+              <div>&nbsp;&nbsp;focus: [<span class="code-str">'Networks'</span>, <span class="code-str">'Web'</span>],
+              </div>
+              <div>&nbsp;&nbsp;status: <span class="code-str">'Building'</span></div>
+              <div class="code-punc">};</div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section id="about">
+      <p class="eyebrow">About Me</p>
+      <h2 class="sec-title">Turning ideas into working software</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a 3rd-year Information Technology student (Networks specialization) at Borg El Arab Technological
+            University, with practical foundations in Linux, systems administration, and full-stack development. I've
+            built network monitoring dashboards on embedded Linux boards and routers, alongside modern web applications
+            and database-driven systems — focusing on clean engineering, reliability, and usability.</p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <p class="stat-num">6+</p>
+            <p class="stat-label">Projects Built</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-num">13</p>
+            <p class="stat-label">Cisco Certificates</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-num">3</p>
+            <p class="stat-label">Core Languages: Java, PHP, C++</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-num">100%</p>
+            <p class="stat-label">Hands-On &amp; Self-Driven</p>
+          </div>
         </div>
       </div>
+    </section>
+
+    <section id="skills">
+      <p class="eyebrow">My Skills</p>
+      <h2 class="sec-title">Technical Stack &amp; Domains</h2>
+      <div class="skills-groups">
+        <div class="skill-group-card">
+          <h3 class="skill-group-title"><span></span>Networking &amp; Systems</h3>
+          <div class="skill-chips">
+            <span class="skill-chip">Linux Administration</span>
+            <span class="skill-chip">Cisco Networking &amp; Packet Tracer</span>
+            <span class="skill-chip">IP Subnetting &amp; Routing</span>
+            <span class="skill-chip">Embedded Linux</span>
+            <span class="skill-chip">Windows OS</span>
+          </div>
+        </div>
+        <div class="skill-group-card">
+          <h3 class="skill-group-title"><span></span>Frontend &amp; UI</h3>
+          <div class="skill-chips">
+            <span class="skill-chip">HTML5</span>
+            <span class="skill-chip">CSS3</span>
+            <span class="skill-chip">JavaScript (ES6+)</span>
+            <span class="skill-chip">React.js</span>
+            <span class="skill-chip">Three.js</span>
+          </div>
+        </div>
+        <div class="skill-group-card">
+          <h3 class="skill-group-title"><span></span>Backend &amp; Databases</h3>
+          <div class="skill-chips">
+            <span class="skill-chip">Node.js &amp; Express</span>
+            <span class="skill-chip">PHP</span>
+            <span class="skill-chip">Java (OOP &amp; Swing)</span>
+            <span class="skill-chip">C++</span>
+            <span class="skill-chip">MySQL &amp; MongoDB</span>
+            <span class="skill-chip">Supabase &amp; PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-group-card">
+          <h3 class="skill-group-title"><span></span>Tools &amp; Deployment</h3>
+          <div class="skill-chips">
+            <span class="skill-chip">Git &amp; GitHub</span>
+            <span class="skill-chip">Vercel</span>
+            <span class="skill-chip">Cloudflare</span>
+            <span class="skill-chip">VS Code &amp; Android Studio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <p class="eyebrow">Featured Projects</p>
+      <h2 class="sec-title">Some of My Recent Work</h2>
+    </section>
+  </div>
+
+  <div class="proj-scroll" id="projScroll">
+    <div class="proj-card">
+      <p class="proj-num">01</p>
+      <h3 class="proj-title">ZENITH | Official Store</h3>
+      <p class="proj-desc">A modern e-commerce clothing storefront featuring an interactive 3D garment experience, admin
+        dashboard, and bilingual LTR/RTL support.</p>
+      <div class="proj-tags"><span class="proj-tag">MERN Stack</span><span class="proj-tag">Three.js</span><span
+          class="proj-tag">MongoDB</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://zenith-moscow3.vercel.app/" target="_blank" rel="noopener">Live Demo <svg
+            viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg></a>
+        <a class="proj-link" href="https://github.com/moscow719/ZENITH" target="_blank" rel="noopener">Code <svg
+            viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg></a>
+      </div>
     </div>
-  </section>
-</div>
+    <div class="proj-card">
+      <p class="proj-num">02</p>
+      <h3 class="proj-title">Moscow Store</h3>
+      <p class="proj-desc">An online clothing store with a smooth, easy-to-use interface, from browsing products to
+        checkout.</p>
+      <div class="proj-tags"><span class="proj-tag">React</span><span class="proj-tag">JavaScript</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://moscow-store-jh4c.vercel.app/" target="_blank" rel="noopener">Live Demo <svg
+            viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg></a>
+        <a class="proj-link" href="https://github.com/moscow719/moscow-store" target="_blank" rel="noopener">Code <svg
+            viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg></a>
+      </div>
+    </div>
+    <div class="proj-card">
+      <p class="proj-num">03</p>
+      <h3 class="proj-title">HeadCare</h3>
+      <p class="proj-desc">A smart interface for tracking headache episodes, built for headache awareness and triage,
+        helping users understand their patterns over time.</p>
+      <div class="proj-tags"><span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span
+          class="proj-tag">Supabase</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://wodouh-headache-app-v2.vercel.app/" target="_blank" rel="noopener">Live Demo
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg></a>
+        <a class="proj-link" href="https://github.com/moscow719/wodouh-headache-app-v2" target="_blank"
+          rel="noopener">Code <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg></a>
+      </div>
+    </div>
+    <div class="proj-card">
+      <p class="proj-num">04</p>
+      <h3 class="proj-title">Network Monitoring &amp; Dashboard System</h3>
+      <p class="proj-desc">Linux deployed on embedded boards and routers, with backend scripts scanning wireless
+        networks and metrics in real time, feeding a live dashboard.</p>
+      <div class="proj-tags"><span class="proj-tag">Linux</span><span class="proj-tag">Embedded</span><span
+          class="proj-tag">Networking</span></div>
+      <span class="proj-status">Systems &amp; Networking project</span>
+    </div>
+    <div class="proj-card">
+      <p class="proj-num">05</p>
+      <h3 class="proj-title">Clinic Management Systems</h3>
+      <p class="proj-desc">Database-driven clinic and appointment management platforms built with role-based access,
+        structured records, and persistent storage.</p>
+      <div class="proj-tags"><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span
+          class="proj-tag">Java</span></div>
+      <span class="proj-status">Academic &amp; team projects</span>
+    </div>
+    <div class="proj-card">
+      <p class="proj-num">06</p>
+      <h3 class="proj-title">Student Management System</h3>
+      <p class="proj-desc">A structured Java application built with clean object-oriented design and input validation
+        for managing student records and academic calculations.</p>
+      <div class="proj-tags"><span class="proj-tag">Java</span><span class="proj-tag">OOP</span></div>
+      <span class="proj-status">Academic project</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="dots-row" id="dotsRow"></div>
+  </div>
 
-<footer>&copy; 2026 Fathi Gomaa. All rights reserved.</footer>
+  <div class="wrap">
+    <section id="certifications">
+      <p class="eyebrow">Certifications</p>
+      <h2 class="sec-title">Cisco Networking Academy</h2>
+      <div class="cert-pills">
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Network Basics</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Network Access Basics</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Internet Protocol Basics</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Exploring IoT with Packet Tracer</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Linux Operating System</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Windows Operating System</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Computer Hardware Basics</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Operating Systems Basics</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Mobile OS &amp; Security</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Basics of JavaScript</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>HTML Essentials</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>CSS Essentials</span>
+        <span class="cert-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>Introduction to Modern AI</span>
+      </div>
+    </section>
 
-<script>
-  var burgerBtn = document.getElementById('burgerBtn');
-  var menuOverlay = document.getElementById('menuOverlay');
-  var menuCloseBtn = document.getElementById('menuCloseBtn');
-  burgerBtn.addEventListener('click', function(){ menuOverlay.classList.add('open'); });
-  menuCloseBtn.addEventListener('click', function(){ menuOverlay.classList.remove('open'); });
-  document.querySelectorAll('.menu-item').forEach(function(a){
-    a.addEventListener('click', function(){ menuOverlay.classList.remove('open'); });
-  });
+    <section>
+      <div class="note-card">
+        <svg class="quote" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M7 7h4v6H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" />
+          <path d="M15 7h4v6h-4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" />
+        </svg>
+        <p>I'm still early in my journey, but every project I ship teaches me something new — and that's exactly why I
+          enjoy this work.</p>
+        <p class="note-sign">— Fathi, on why he builds</p>
+      </div>
+    </section>
 
-  var scroller = document.getElementById('projScroll');
-  var cards = scroller.querySelectorAll('.proj-card');
-  var dotsRow = document.getElementById('dotsRow');
-  cards.forEach(function(_, i){
-    var d = document.createElement('button');
-    if(i===0) d.classList.add('active');
-    d.addEventListener('click', function(){ cards[i].scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'}); });
-    dotsRow.appendChild(d);
-  });
-  var dotEls = dotsRow.querySelectorAll('button');
-  scroller.addEventListener('scroll', function(){
-    var idx = Math.round(scroller.scrollLeft / (cards[0].offsetWidth + 20));
-    dotEls.forEach(function(d,i){ d.classList.toggle('active', i===idx); });
-  });
-</script>
+    <section id="contact">
+      <div class="contact-cta">
+        <div>
+          <p class="eyebrow">Let's Work Together</p>
+          <h2>Have a project in mind?</h2>
+          <p>I'm always open to discussing new opportunities and internships. Let's build something together.</p>
+        </div>
+        <div>
+          <div class="contact-lines">
+            <div class="contact-line">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m2 6 10 7 10-7" />
+              </svg>
+              <a href="mailto:fathigomma01@gmail.com" dir="ltr">fathigomma01@gmail.com</a>
+            </div>
+            <div class="contact-line">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <a href="tel:+201067893951" dir="ltr">+20 106 789 3951</a>
+            </div>
+          </div>
+          <div class="social-row">
+            <a class="social-btn" href="https://github.com/moscow719" target="_blank" rel="noopener"
+              aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+            </a>
+            <a class="social-btn" href="https://www.linkedin.com/in/fathi-gomaa-74346b399" target="_blank"
+              rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v1.5A5.98 5.98 0 0 1 16 8Z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a class="social-btn" href="https://wa.me/201067893951" target="_blank" rel="noopener"
+              aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>&copy; 2026 Fathi Gomaa. All rights reserved.</footer>
+
+  <script>
+    var burgerBtn = document.getElementById('burgerBtn');
+    var menuOverlay = document.getElementById('menuOverlay');
+    var menuCloseBtn = document.getElementById('menuCloseBtn');
+    burgerBtn.addEventListener('click', function () { menuOverlay.classList.add('open'); });
+    menuCloseBtn.addEventListener('click', function () { menuOverlay.classList.remove('open'); });
+    document.querySelectorAll('.menu-item').forEach(function (a) {
+      a.addEventListener('click', function () { menuOverlay.classList.remove('open'); });
+    });
+
+    var scroller = document.getElementById('projScroll');
+    var cards = scroller.querySelectorAll('.proj-card');
+    var dotsRow = document.getElementById('dotsRow');
+    cards.forEach(function (_, i) {
+      var d = document.createElement('button');
+      if (i === 0) d.classList.add('active');
+      d.addEventListener('click', function () { cards[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); });
+      dotsRow.appendChild(d);
+    });
+    var dotEls = dotsRow.querySelectorAll('button');
+    scroller.addEventListener('scroll', function () {
+      var idx = Math.round(scroller.scrollLeft / (cards[0].offsetWidth + 20));
+      dotEls.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+    });
+  </script>
 
 </body>
+
 </html>
